@@ -19,8 +19,8 @@
 html,body{margin:0}
 body{background:var(--bg);color:var(--ink);font:16px/1.55 Manrope,system-ui,sans-serif;overflow-x:clip;min-height:100svh}
 .wrap{max-width:560px;margin:0 auto;padding:24px max(20px,env(safe-area-inset-left,0px)) 40px;display:flex;flex-direction:column;min-height:100svh}
-header{display:flex;align-items:center;gap:8px;margin-bottom:28px}
-.mark{font:italic 600 34px/1 "Playfair Display",serif;color:var(--gold);margin-right:-2px}
+header{display:flex;align-items:center;gap:12px;margin-bottom:28px}
+.mark{height:40px;width:auto;display:block}
 .brand{font:700 19px/1 "Playfair Display",serif;letter-spacing:.06em}
 .kick{color:var(--gold);font-weight:700;font-size:13px;letter-spacing:.14em;text-transform:uppercase;margin:0 0 10px}
 h1{font:700 clamp(32px,8.5vw,42px)/1.06 "Playfair Display",serif;letter-spacing:-.02em;margin:0 0 12px;text-wrap:balance}
@@ -73,7 +73,7 @@ pre{overflow-x:auto;background:var(--bg2);border-radius:10px;padding:12px;font-s
 </head>
 <body>
 <div class="wrap">
-<header><div class="mark" aria-hidden="true">R</div><div class="brand">RANK</div></header>
+<header><img class="mark" src="logo-rank.png" alt="" width="48" height="40"><div class="brand">RANK</div></header>
 
 <main id="app">
   <section id="s1" class="step">
