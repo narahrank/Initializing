@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quiz Guia Muse</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday, calm and premium: a direct-message funnel for business owners
+   IDEA the opening spread of the RANK "Guia Muse" PDF, turned into a 3-step form
+   PICTURE the working quiz itself: big tappable answer cards in cream on navy
+   COLOUR RANK brand: navy ground #0f1b2e, cream cards #f4e9d8, gold #c9a463, wine mark #4a0d12
+   TYPE Playfair Display for titles + Manrope for text, as in the PDF
+   LAYOUT one calm column (max 520px) on every width; progress, question, answers, action */
+:root{color-scheme:dark;--bg:#0f1b2e;--bg2:#15243b;--ink:#f6efe3;--mute:#a9b3c2;--line:#2d3d57;--cream:#f4e9d8;--cink:#1a2233;--gold:#c9a463;--goldd:#8a6a2c;--wine:#4a0d12;--err:#ff8a7a}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Manrope,system-ui,sans-serif;overflow-x:clip;min-height:100svh}
+.wrap{max-width:560px;margin:0 auto;padding:24px max(20px,env(safe-area-inset-left,0px)) 40px;display:flex;flex-direction:column;min-height:100svh}
+header{display:flex;align-items:center;gap:12px;margin-bottom:28px}
+.mark{height:40px;width:auto;display:block}
+.brand{font:700 19px/1 "Playfair Display",serif;letter-spacing:.06em}
+.kick{color:var(--gold);font-weight:700;font-size:13px;letter-spacing:.14em;text-transform:uppercase;margin:0 0 10px}
+h1{font:700 clamp(32px,8.5vw,42px)/1.06 "Playfair Display",serif;letter-spacing:-.02em;margin:0 0 12px;text-wrap:balance}
+h1 em{color:var(--gold);font-style:italic;font-weight:600}
+h2{font:700 clamp(25px,6.4vw,30px)/1.15 "Playfair Display",serif;letter-spacing:-.01em;margin:0 0 6px;text-wrap:balance}
+.lead{color:var(--mute);margin:0 0 22px}
+.prog{display:flex;align-items:center;gap:12px;margin:6px 0 18px;color:var(--mute);font-size:14px;font-weight:600}
+.bar{flex:1;height:4px;background:var(--line);border-radius:4px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--gold);border-radius:4px;transition:width .35s ease}
+.opts{display:grid;gap:10px;margin:0;padding:0;border:0}
+.opt{display:flex;align-items:center;gap:14px;width:100%;min-height:60px;padding:14px 16px;background:var(--cream);color:var(--cink);border:2px solid transparent;border-radius:14px;font:600 16px/1.3 Manrope,sans-serif;text-align:left;cursor:pointer;transition:transform .12s,border-color .12s}
+.opt small{display:block;font-weight:500;font-size:14px;color:#5b5446;margin-top:2px}
+.opt .dot{flex:none;width:22px;height:22px;border-radius:50%;border:2px solid var(--goldd);display:grid;place-items:center}
+.opt[aria-checked=true]{border-color:var(--gold);box-shadow:0 0 0 3px rgba(201,164,99,.3)}
+.opt[aria-checked=true] .dot::after{content:"";width:10px;height:10px;border-radius:50%;background:var(--goldd)}
+.opt:hover{transform:translateY(-1px)}
+.opt:focus-visible,.btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+label.f{display:block;font-weight:600;font-size:15px;margin:18px 0 8px}
+label.f span{color:var(--mute);font-weight:500}
+input,select,textarea{width:100%;font:16px/1.4 Manrope,sans-serif;color:var(--ink);background:var(--bg2);border:1.5px solid var(--line);border-radius:12px;padding:15px 16px}
+textarea{min-height:92px;resize:vertical}
+input::placeholder,textarea::placeholder{color:#7f8aa0}
+.row{display:grid;grid-template-columns:118px minmax(0,1fr);gap:10px}
+.fields{display:grid;gap:12px}
+.bad{border-color:var(--err)}
+.msg{color:var(--err);font-size:14px;margin:6px 2px 0;min-height:0}
+.chk{display:flex;gap:12px;align-items:flex-start;margin:18px 0 4px;font-size:15px;color:#d5dbe4;cursor:pointer}
+.chk input{flex:none;width:22px;height:22px;margin:1px 0 0;accent-color:var(--gold);padding:0}
+.chk a,.foot a,.back{color:var(--gold)}
+.btn{display:block;width:100%;min-height:56px;margin-top:22px;border:0;border-radius:12px;background:var(--gold);color:#1a1408;font:700 17px/1 Manrope,sans-serif;cursor:pointer;text-align:center;text-decoration:none;padding:19px 16px}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.note{text-align:center;color:var(--mute);font-size:14px;margin:12px 0 0}
+.back{background:none;border:0;font:600 15px Manrope,sans-serif;padding:12px 0;cursor:pointer;margin-top:6px;align-self:flex-start}
+.tip{background:var(--cream);color:var(--cink);border-radius:16px;padding:20px;margin:20px 0 0}
+.tip b{display:block;color:var(--goldd);font-size:13px;letter-spacing:.12em;text-transform:uppercase;margin-bottom:6px}
+.tip p{margin:0;font-size:17px}
+.tip strong{font-family:"Playfair Display",serif;font-size:22px;display:block;margin:2px 0 4px}
+.priv h2{margin-bottom:18px}
+.priv p{color:#c4ccd8;margin:0 0 16px}
+.priv p b{color:var(--ink)}
+details{margin-top:28px;border-top:1px solid var(--line);padding-top:14px;color:var(--mute);font-size:14px}
+summary{cursor:pointer;font-weight:600}
+pre{overflow-x:auto;background:var(--bg2);border-radius:10px;padding:12px;font-size:13px;color:#d5dbe4;white-space:pre-wrap;overflow-wrap:anywhere}
+.foot{margin-top:auto;padding-top:32px;text-align:center;color:#6f7b90;font-size:13px}
+.step{animation:in .3s ease both}
+@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.step{animation:none}.bar i,.opt{transition:none}}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><img class="mark" src="logo-rank.png" alt="" width="48" height="40"><div class="brand">RANK</div></header>
+
+<main id="app">
+  <section id="s1" class="step">
+    <p class="kick">Material gratuito · dez./26</p>
+    <h1>O Muse como seu <em>braço direito</em> na gestão</h1>
+    <p class="lead">1 prompt-mestre e 25 prompts prontos para copiar. Duas perguntas rápidas para eu te indicar por onde começar.</p>
+    <div class="prog"><div class="bar"><i style="width:33%"></i></div>1 de 3</div>
+    <h2>Hoje, você…</h2>
+    <div class="opts" role="radiogroup" aria-label="Momento profissional" id="q1"></div>
+  </section>
+
+  <section id="s2" class="step" hidden>
+    <div class="prog"><div class="bar"><i style="width:66%"></i></div>2 de 3</div>
+    <h2 id="q2t">O que mais pesa no seu dia a dia?</h2>
+    <p class="lead" id="q2s">Escolha a que mais se parece com a sua rotina.</p>
+    <div class="opts" role="radiogroup" aria-label="Maior dor" id="q2"></div>
+    <label class="f" for="frase">Quer contar em uma frase? <span>(opcional)</span></label>
+    <textarea id="frase" maxlength="280" placeholder="Ex.: minha equipe depende de mim pra tudo e eu não consigo sair da operação"></textarea>
+    <button class="btn" id="go2" disabled>Continuar</button>
+    <button class="back" data-to="1">← Voltar</button>
+  </section>
+
+  <section id="s3" class="step" hidden>
+    <div class="prog"><div class="bar"><i style="width:100%"></i></div>3 de 3</div>
+    <h2>Para onde eu envio o material?</h2>
+    <form id="form" novalidate>
+      <div class="fields">
+        <div><input id="nome" name="nome" autocomplete="name" placeholder="Nome" aria-label="Nome"><p class="msg" id="m-nome"></p></div>
+        <div>
+          <div class="row">
+            <select id="ddi" aria-label="Código do país">
+              <option value="+55">🇧🇷 +55</option><option value="+351">🇵🇹 +351</option><option value="+1">🇺🇸 +1</option>
+            </select>
+            <input id="zap" name="whatsapp" type="tel" inputmode="numeric" autocomplete="tel-national" placeholder="WhatsApp com DDD" aria-label="WhatsApp com DDD">
+          </div>
+          <p class="msg" id="m-zap"></p>
+        </div>
+        <div><input id="email" name="email" type="email" autocomplete="email" placeholder="E-mail" aria-label="E-mail"><p class="msg" id="m-email"></p></div>
+      </div>
+      <label class="chk"><input type="checkbox" id="ok"><span>Concordo em receber os materiais e outros conteúdos da RANK por e-mail e WhatsApp. <a href="#privacidade">Política de privacidade</a></span></label>
+      <p class="msg" id="m-ok"></p>
+      <button class="btn" type="submit">Receber o material</button>
+      <p class="note">Sem spam. Seus dados ficam só com a RANK.</p>
+    </form>
+    <button class="back" data-to="2">← Voltar</button>
+  </section>
+
+  <section id="s4" class="step" hidden>
+    <h2 id="okt">Pronto!</h2>
+    <p class="lead">Seu guia está liberado. Também te mandei o link por e-mail, para você não perder.</p>
+    <div class="tip"><b>Por onde começar</b><strong id="tipP"></strong><p id="tipT"></p></div>
+    <a class="btn" id="pdf" href="Guia_Muse_RANK.pdf" target="_blank" rel="noopener">Abrir o guia agora</a>
+  </section>
+
+  <section id="priv" class="step priv" hidden>
+    <p class="kick">Privacidade</p>
+    <h2>Política de privacidade</h2>
+    <p><b>Quais dados coletamos.</b> Quando você pede um material gratuito, guardamos seu nome, WhatsApp, e-mail, suas respostas às perguntas (momento profissional e maior desafio), qual material você pediu e a data.</p>
+    <p><b>Para que usamos.</b> Para liberar o material, entender melhor os desafios de quem acompanha a RANK e criar conteúdos a partir deles, sempre de forma anônima, sem identificar você. E, com o seu consentimento, para enviar conteúdos, novidades e ofertas da RANK por e-mail e WhatsApp.</p>
+    <p><b>Com quem compartilhamos.</b> Com ninguém. Os dados ficam em ferramentas que usamos no negócio (como Google Planilhas), acessadas só pela equipe da RANK.</p>
+    <p><b>Seus direitos.</b> Pela LGPD, você pode pedir a qualquer momento para ver, corrigir ou apagar seus dados, ou parar de receber mensagens. É só chamar no direct do @narahrank.</p>
+    <p><b>Por quanto tempo.</b> Enquanto você quiser receber nossos conteúdos. Pediu para sair, a gente apaga.</p>
+    <button class="back" id="privBack">← Voltar</button>
+  </section>
+</main>
+
+<p class="foot">RANK · Soluções para Negócios · @narahrank</p>
+</div>
+
+<script>
+{
+// URL do App da Web do Google Apps Script (planilha de leads)
+const ENDPOINT="COLE_AQUI_A_URL_DO_APPS_SCRIPT";
+const P1=[
+  {id:"empresa",t:"Tenho uma empresa",s:"Sou dono(a) ou sócio(a)"},
+  {id:"autonomo",t:"Sou autônomo(a)",s:"Profissional liberal, prestador(a) de serviço"},
+  {id:"clt",t:"Trabalho como CLT",s:"Em liderança ou na equipe"},
+  {id:"planejando",t:"Estou planejando empreender",s:"Ainda não abri, mas está nos planos"},
+  {id:"outro",t:"Outro momento",s:"Estudante, em transição, aposentado(a)…"}
+];
+const PIL={c:["Cenário","página 5"],d:["Dados","página 6"],p:["Processos","página 7"],a:["Automação","página 8"],r:["Rotina do Dono","página 9"],m:["Prompt-mestre","página 3"]};
+const DORES={
+  negocio:[["c","Não sei onde a empresa trava"],["d","Meus números são uma bagunça"],["p","Cada um faz de um jeito"],["a","Muita tarefa manual e repetitiva"],["r","Vivo apagando incêndio"]],
+  clt:[["c","Não enxergo onde a equipe trava"],["d","Relatórios e números que não batem"],["p","Cada um faz de um jeito"],["a","Muita tarefa manual e repetitiva"],["r","Reunião demais, tempo de menos"]],
+  plan:[["m","Não sei por onde começar"],["d","Medo de não controlar o dinheiro"],["p","Não sei como organizar o trabalho"],["a","Vou ter que fazer tudo sozinho(a)"],["r","Conciliar com o trabalho atual"]]
+};
+const TXT={
+  negocio:["O que mais pesa no dia a dia da sua empresa?","Escolha a que mais se parece com a sua rotina."],
+  clt:["O que mais pesa no seu dia a dia de trabalho?","Escolha a que mais se parece com a sua rotina."],
+  plan:["O que mais te preocupa para empreender?","Escolha a que mais se parece com o seu momento."]
+};
+const st={perfil:null,dor:null,pilar:null,step:1};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const card=(v,t,s,on)=>`<button type="button" class="opt" role="radio" aria-checked="${on}" data-v="${esc(v)}"><span class="dot"></span><span>${esc(t)}${s?`<small>${esc(s)}</small>`:""}</span></button>`;
+const grupo=()=>st.perfil==="clt"?"clt":st.perfil==="planejando"?"plan":"negocio";
+
+function show(n){
+  st.step=n;
+  for(const k of [1,2,3,4])$("s"+k).hidden=k!==n;
+  $("priv").hidden=true;
+  window.scrollTo(0,0);
+}
+function renderQ1(){$("q1").innerHTML=P1.map(o=>card(o.id,o.t,o.s,st.perfil===o.id)).join("")}
+function renderQ2(){
+  const g=grupo();
+  $("q2t").textContent=TXT[g][0];$("q2s").textContent=TXT[g][1];
+  $("q2").innerHTML=DORES[g].map(([p,t])=>card(p+"|"+t,t,"",st.dor===t)).join("");
+  $("go2").disabled=!st.dor;
+}
+$("q1").addEventListener("click",e=>{
+  const b=e.target.closest(".opt");if(!b)return;
+  if(st.perfil!==b.dataset.v){st.dor=null;st.pilar=null}
+  st.perfil=b.dataset.v;renderQ1();
+  setTimeout(()=>{renderQ2();show(2)},180);
+});
+$("q2").addEventListener("click",e=>{
+  const b=e.target.closest(".opt");if(!b)return;
+  const [p,t]=b.dataset.v.split("|");st.pilar=p;st.dor=t;renderQ2();
+});
+$("go2").addEventListener("click",()=>{if(st.dor)show(3)});
+document.querySelectorAll(".back[data-to]").forEach(b=>b.addEventListener("click",()=>show(+b.dataset.to)));
+
+const zap=$("zap");
+zap.addEventListener("input",()=>{
+  if($("ddi").value!=="+55")return;
+  const d=zap.value.replace(/\D/g,"").slice(0,11);
+  let v=d;
+  if(d.length>2)v=`(${d.slice(0,2)}) ${d.slice(2)}`;
+  if(d.length>7)v=`(${d.slice(0,2)}) ${d.slice(2,d.length-4)}-${d.slice(-4)}`;
+  zap.value=v;
+});
+function err(id,m){$("m-"+id).textContent=m;const f=$(id==="ok"?"ok":id);if(id!=="ok")f.classList.toggle("bad",!!m);return !m}
+$("form").addEventListener("submit",e=>{
+  e.preventDefault();
+  const nome=$("nome").value.trim(),email=$("email").value.trim(),dig=zap.value.replace(/\D/g,""),br=$("ddi").value==="+55";
+  const a=err("nome",nome.length<2?"Conta pra gente seu nome.":"");
+  const b=err("zap",(br?(dig.length<10||dig.length>11):(dig.length<7))?"Confira o número com DDD.":"");
+  const c=err("email",/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)?"":"Confira o e-mail.");
+  const d=err("ok",$("ok").checked?"":"Marque a caixa para receber o material.");
+  if(!(a&&b&&c&&d))return;
+  const now=new Date(),pad=n=>String(n).padStart(2,"0");
+  const reg={data:`${pad(now.getDate())}/${pad(now.getMonth()+1)}/${now.getFullYear()} ${pad(now.getHours())}:${pad(now.getMinutes())}`,material:"Guia Muse RANK",perfil:st.perfil,dor:st.dor,pilar:PIL[st.pilar][0],frase:$("frase").value.trim(),nome,whatsapp:$("ddi").value+" "+zap.value,email,consentimento:true,pdf:new URL("Guia_Muse_RANK.pdf",location.href).href};
+  try{fetch(ENDPOINT,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(reg)}).catch(()=>{})}catch(_){}
+  $("okt").textContent=`Pronto, ${nome.split(" ")[0]}!`;
+  const [pn,pg]=PIL[st.pilar];
+  $("tipP").textContent=`${pn}, ${pg}`;
+  $("tipT").textContent=st.pilar==="m"?"Antes de tudo, cole o briefing da empresa no Muse. Ele organiza o resto do caminho.":`Você marcou “${st.dor}”. Os 5 prompts desse pilar atacam exatamente isso.`;
+  show(4);
+});
+
+function route(){
+  if(location.hash==="#privacidade"){for(const k of [1,2,3,4])$("s"+k).hidden=true;$("priv").hidden=false;window.scrollTo(0,0)}
+  else show(st.step);
+}
+$("privBack").addEventListener("click",()=>{location.hash=""});
+window.addEventListener("hashchange",route);
+renderQ1();route();
+}
+</script>
+</body>
+</html>
