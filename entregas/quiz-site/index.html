@@ -125,7 +125,7 @@ pre{overflow-x:auto;background:var(--bg2);border-radius:10px;padding:12px;font-s
     <h2 id="okt">Pronto!</h2>
     <p class="lead">Seu guia está liberado. Também te mandei o link por e-mail, para você não perder.</p>
     <div class="tip"><b>Por onde começar</b><strong id="tipP"></strong><p id="tipT"></p></div>
-    <a class="btn" id="pdf" href="Guia_Muse_RANK.pdf" target="_blank" rel="noopener">Abrir o guia agora</a>
+    <a class="btn" id="pdf" href="https://drive.google.com/file/d/1yM8UNo4FnDDBTLyvv9Z2mZ4oR2TOs1nW/view" target="_blank" rel="noopener">Abrir o guia agora</a>
   </section>
 
   <section id="priv" class="step priv" hidden>
@@ -216,7 +216,7 @@ $("form").addEventListener("submit",e=>{
   const d=err("ok",$("ok").checked?"":"Marque a caixa para receber o material.");
   if(!(a&&b&&c&&d))return;
   const now=new Date(),pad=n=>String(n).padStart(2,"0");
-  const reg={data:`${pad(now.getDate())}/${pad(now.getMonth()+1)}/${now.getFullYear()} ${pad(now.getHours())}:${pad(now.getMinutes())}`,material:"Guia Muse RANK",perfil:st.perfil,dor:st.dor,pilar:PIL[st.pilar][0],frase:$("frase").value.trim(),nome,whatsapp:$("ddi").value+" "+zap.value,email,consentimento:true,pdf:new URL("Guia_Muse_RANK.pdf",location.href).href};
+  const reg={data:`${pad(now.getDate())}/${pad(now.getMonth()+1)}/${now.getFullYear()} ${pad(now.getHours())}:${pad(now.getMinutes())}`,material:"Guia Muse RANK",perfil:st.perfil,dor:st.dor,pilar:PIL[st.pilar][0],frase:$("frase").value.trim(),nome,whatsapp:$("ddi").value+" "+zap.value,email,consentimento:true,pdf:"https://drive.google.com/file/d/1yM8UNo4FnDDBTLyvv9Z2mZ4oR2TOs1nW/view"};
   try{fetch(ENDPOINT,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(reg)}).catch(()=>{})}catch(_){}
   $("okt").textContent=`Pronto, ${nome.split(" ")[0]}!`;
   const [pn,pg]=PIL[st.pilar];
